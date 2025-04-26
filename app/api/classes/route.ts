@@ -69,7 +69,8 @@ export async function POST(request: NextRequest) {
       .select("id")
       .eq("room_id", room_id)
       .eq("class_date", class_date)
-      .or(`start_time.lt.${end_time},end_time.gt.${start_time}`)
+      .filter("start_time", "lt", end_time)
+      .filter("end_time", "gt", start_time)
 
     if (conflictError) {
       return NextResponse.json({ error: conflictError.message }, { status: 500 })
