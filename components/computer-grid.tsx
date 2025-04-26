@@ -585,12 +585,12 @@ export function ComputerGrid() {
   return (
     <div className="space-y-6">
       {/* Selector de Sala - Siempre visible */}
-      <div className="flex items-center space-x-4">
+      <div className="flex flex-col items-start space-y-2 lg:flex-row lg:items-center lg:space-x-4 lg:space-y-0">
         <Label htmlFor="room-select" className="text-base font-medium">
           Seleccionar Sala:
         </Label>
         <Select value={selectedRoomId || ""} onValueChange={handleRoomChange}>
-          <SelectTrigger id="room-select" className="w-[200px]">
+          <SelectTrigger id="room-select" className="w-full lg:w-[200px]">
             <SelectValue placeholder="Seleccionar sala" />
           </SelectTrigger>
           <SelectContent>
@@ -605,9 +605,9 @@ export function ComputerGrid() {
 
       {selectedRoomId ? (
         <>
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-xl font-semibold">Laboratorio de Computación - {getSelectedRoomName()}</h2>
+          <div className="flex flex-col lg:flex-row items-center lg:justify-between lg:mb-4 w-full gap-2">
+            <div className="text-center lg:text-left">
+              <h2 className="text-xl font-semibold">Laboratorio {getSelectedRoomName()}</h2>
               {/* Modificar la sección de información de la sala para mostrar computadoras activas */}
               <p className="text-muted-foreground">
                 {computers.length} computadoras ({countActiveComputers()} activas)
@@ -620,23 +620,25 @@ export function ComputerGrid() {
             </div>
 
             {batchMode === "none" ? (
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 bg-green-100 border border-green-400 rounded"></div>
-                  <span className="text-sm">Activo</span>
+              <div className="flex flex-col items-center gap-2 lg:flex-row w-full lg:w-auto">
+                <div className="flex flex-col gap-2 lg:flex-row">
+                  <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 bg-green-100 border border-green-400 rounded"></div>
+                    <span className="text-sm">Activo</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 bg-yellow-100 border border-yellow-400 rounded"></div>
+                    <span className="text-sm">Mantenimiento</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 bg-red-100 border border-red-400 rounded"></div>
+                    <span className="text-sm">Desconectado</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 bg-yellow-100 border border-yellow-400 rounded"></div>
-                  <span className="text-sm">Mantenimiento</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 bg-red-100 border border-red-400 rounded"></div>
-                  <span className="text-sm">Desconectado</span>
-                </div>
-                <Button variant="outline" onClick={startBatchInstall} className="ml-4">
+                <Button variant="outline" onClick={startBatchInstall} className="w-full lg:w-auto lg:ml-4">
                   <Download className="h-4 w-4 mr-2" /> Instalación por Lotes
                 </Button>
-                <Button variant="outline" onClick={startBatchUninstall}>
+                <Button variant="outline" onClick={startBatchUninstall} className="w-full lg:w-auto">
                   <Upload className="h-4 w-4 mr-2" /> Desinstalación por Lotes
                 </Button>
               </div>

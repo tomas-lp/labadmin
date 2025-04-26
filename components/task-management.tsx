@@ -79,7 +79,7 @@ export function TaskManagement() {
   return (
     <div>
       <div className="mb-6 flex justify-end">
-        <Button onClick={() => setAddTaskDialogOpen(true)}>
+        <Button onClick={() => setAddTaskDialogOpen(true)} className="w-full lg:w-auto">
           <Plus className="mr-2 h-4 w-4" /> Añadir Tarea
         </Button>
       </div>

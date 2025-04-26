@@ -94,14 +94,14 @@ function TaskCard({
   return (
     <Card key={task.id} className={`w-full ${task.completed ? "bg-muted/30" : ""}`}>
       <CardHeader className="pb-2">
-        <div className="flex justify-between items-start">
-          <div className="flex-1">
-            <div className="flex items-center gap-2">
+        <div className="flex flex-col-reverse items-center lg:flex-row lg:justify-between lg:items-start">
+          <div className="w-full lg:flex-1 lg:w-auto">
+            <div className="flex flex-col items-start lg:items-center gap-2 lg:flex-row">
               <CardTitle className={`text-xl ${task.completed ? "line-through text-muted-foreground" : ""}`}>
                 {task.title}
               </CardTitle>
               {task.completed && (
-                <Badge variant="outline" className="ml-2 bg-green-50 text-green-700 border-green-200">
+                <Badge variant="outline" className="mb-2 lg:ml-2 lg:mb-0 bg-green-50 text-green-700 border-green-200">
                   Completada
                 </Badge>
               )}

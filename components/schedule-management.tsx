@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useIsMobile } from "@/hooks/use-mobile"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { ClassList } from "@/components/class-list"
@@ -35,6 +36,7 @@ export function ScheduleManagement() {
   const [addClassDialogOpen, setAddClassDialogOpen] = useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [classToDelete, setClassToDelete] = useState<number | null>(null)
+  const isMobile = useIsMobile();
 
   const handleAddClass = async (newClass: any) => {
     const success = await addClass(newClass)
@@ -60,6 +62,12 @@ export function ScheduleManagement() {
   // Generar los días para la navegación
   const getDaysForNavigation = () => {
     const days = []
+    
+    if (isMobile) {
+      days.push(selectedDate);
+      return days
+    }
+
     for (let i = -2; i <= 2; i++) {
       days.push(addDays(selectedDate, i))
     }
@@ -117,7 +125,7 @@ export function ScheduleManagement() {
       <h2 className="text-xl font-semibold mb-4 text-center capitalize">{formatFullDate(selectedDate)}</h2>
 
       <div className="mb-6 flex justify-end">
-        <Button onClick={() => setAddClassDialogOpen(true)}>
+        <Button onClick={() => setAddClassDialogOpen(true)} className="w-full lg:w-auto">
           <Plus className="mr-2 h-4 w-4" /> Añadir Clase
         </Button>
       </div>

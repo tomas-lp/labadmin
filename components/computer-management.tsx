@@ -30,7 +30,7 @@ export function ComputerManagement() {
 
       <TabsContent value="computers">
         <div className="mb-6 flex justify-end">
-          <Button onClick={() => setAddComputerDialogOpen(true)}>
+          <Button className='w-full lg:w-auto' onClick={() => setAddComputerDialogOpen(true)}>
             <Plus className="mr-2 h-4 w-4" /> Añadir Computadora
           </Button>
         </div>
