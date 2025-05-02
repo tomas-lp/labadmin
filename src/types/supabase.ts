@@ -8,21 +8,21 @@ export interface Database {
           id: number
           name: string
           location: string
-          status: "Activo" | "Mantenimiento" | "Desconectado"
+          status: "Activo" | "Desconectado"
           room_id: number
         }
         Insert: {
           id?: number
           name: string
           location: string
-          status: "Activo" | "Mantenimiento" | "Desconectado"
+          status: "Activo" | "Desconectado"
           room_id: number
         }
         Update: {
           id?: number
           name?: string
           location?: string
-          status?: "Activo" | "Mantenimiento" | "Desconectado"
+          status?: "Activo" | "Desconectado"
           room_id?: number
         }
       }

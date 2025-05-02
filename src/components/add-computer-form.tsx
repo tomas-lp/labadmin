@@ -95,7 +95,6 @@ export function AddComputerForm({ onAddComputer }: AddComputerFormProps) {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="Activo">Activo</SelectItem>
-              <SelectItem value="Mantenimiento">Mantenimiento</SelectItem>
               <SelectItem value="Desconectado">Desconectado</SelectItem>
             </SelectContent>
           </Select>

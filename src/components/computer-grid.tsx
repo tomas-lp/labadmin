@@ -109,10 +109,6 @@ export function ComputerGrid() {
                     <span className="text-sm">Activo</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-yellow-100 border border-yellow-400 rounded"></div>
-                    <span className="text-sm">Mantenimiento</span>
-                  </div>
-                  <div className="flex items-center gap-2">
                     <div className="w-4 h-4 bg-red-100 border border-red-400 rounded"></div>
                     <span className="text-sm">Desconectado</span>
                   </div>
@@ -243,9 +239,7 @@ export function ComputerGrid() {
                       variant={
                         selectedComputer.status === "Activo"
                           ? "default"
-                          : selectedComputer.status === "Mantenimiento"
-                            ? "outline"
-                            : "destructive"
+                          : "destructive"
                       }
                     >
                       {selectedComputer.status}
@@ -260,7 +254,7 @@ export function ComputerGrid() {
                     </Label>
                     <Select
                       value={selectedComputer.status}
-                      onValueChange={(value) => updateComputerStatus(selectedComputer.id, value as "Activo" | "Mantenimiento" | "Desconectado")}
+                      onValueChange={(value) => updateComputerStatus(selectedComputer.id, value as "Activo" | "Desconectado")}
                       disabled={updatingStatus}
                     >
                       <SelectTrigger id="computer-status" className="h-8 w-[140px]">
@@ -268,7 +262,6 @@ export function ComputerGrid() {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="Activo">Activo</SelectItem>
-                        <SelectItem value="Mantenimiento">Mantenimiento</SelectItem>
                         <SelectItem value="Desconectado">Desconectado</SelectItem>
                       </SelectContent>
                     </Select>

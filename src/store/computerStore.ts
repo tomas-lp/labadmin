@@ -54,7 +54,7 @@ type ComputerState = {
   ) => Promise<{ data: Computer; success: boolean } | undefined>;
   updateComputerStatus: (
     computerId: number,
-    newStatus: 'Activo' | 'Mantenimiento' | 'Desconectado'
+    newStatus: 'Activo' | 'Desconectado'
   ) => Promise<void>;
   addProgramToComputer: () => Promise<void>;
   removeProgram: (programId: number) => Promise<void>;
@@ -610,8 +610,6 @@ export const useComputerStore = create<ComputerState>((set, get) => ({
     switch (status) {
       case 'Activo':
         return 'bg-green-100 border-green-400';
-      case 'Mantenimiento':
-        return 'bg-yellow-100 border-yellow-400';
       case 'Desconectado':
         return 'bg-red-100 border-red-400';
       default:

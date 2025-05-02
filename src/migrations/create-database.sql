@@ -38,7 +38,7 @@ CREATE TABLE computers (
     location TEXT,
     status TEXT NOT NULL,
     room_id INTEGER NOT NULL REFERENCES rooms(id),
-    CONSTRAINT computers_status_check CHECK (status IN ('Active', 'Maintenance', 'Offline'))
+    CONSTRAINT computers_status_check CHECK (status IN ('Activo', 'Desconectado'))
 );
 
 CREATE TABLE programs (

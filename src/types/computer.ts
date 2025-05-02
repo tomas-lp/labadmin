@@ -14,7 +14,7 @@ export interface Computer {
   id: number
   name: string
   location?: string
-  status: "Activo" | "Mantenimiento" | "Desconectado"
+  status: "Activo" | "Desconectado"
   room_id: number
   room?: Room
   programs: Program[]
