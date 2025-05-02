@@ -30,13 +30,15 @@ export function AddComputerForm({ onAddComputer }: AddComputerFormProps) {
 
         const response = await addComputer(computer.name, computer.status, Number.parseInt(computer.room_id))
 
-        onAddComputer(response?.data)
-
-        setComputer({
-          name: "",
-          status: "Activo",
-          room_id: computer.room_id, // Mantener la misma sala seleccionada
-        })
+        if (response?.success) {
+          onAddComputer(response.data)
+        
+          setComputer({
+            name: "",
+            status: "Activo",
+            room_id: computer.room_id, // Mantener la misma sala seleccionada
+          })
+        }
       } catch (error) {
         console.error("Error al añadir la computadora:", error)
         toast("Error al añadir la computadora. Por favor, inténtelo de nuevo.")
