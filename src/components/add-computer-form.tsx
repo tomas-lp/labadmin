@@ -37,8 +37,6 @@ export function AddComputerForm({ onAddComputer }: AddComputerFormProps) {
           status: "Activo",
           room_id: computer.room_id, // Mantener la misma sala seleccionada
         })
-
-        toast("Computadora añadida")
       } catch (error) {
         console.error("Error al añadir la computadora:", error)
         toast("Error al añadir la computadora. Por favor, inténtelo de nuevo.")
