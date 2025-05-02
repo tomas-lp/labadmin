@@ -1,7 +1,7 @@
 ## Hola! 😉
 Este repositorio contiene el código fuente de la App de **Gestión de laboratorios (labadmin)**.
 
-El proyecto está creado utilizando **Next JS** ⚛️
+El proyecto está creado utilizando **Vite**⚡
 ## Comandos básicos 💻
 
 Se ejecutan desde una terminal, en la raíz del proyecto:
