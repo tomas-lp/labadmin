@@ -122,18 +122,18 @@ export function ComputerGrid() {
               </div>
             ) : (
               /* Modificar la sección de modo por lotes para incluir el botón de seleccionar todo */
-              <div className="flex items-center gap-4">
+              <div className="flex flex-col w-full lg:flex-row lg:w-auto items-center gap-4">
                 <span className="text-sm font-medium">
                   {batchMode === "install" ? "Modo Instalación por Lotes" : "Modo Desinstalación por Lotes"}:{" "}
                   {selectedComputerIds.length} de {countActiveComputers()} computadoras seleccionadas
                 </span>
-                <Button variant="outline" onClick={selectAllActiveComputers}>
+                <Button className="w-full lg:w-auto" variant="outline" onClick={selectAllActiveComputers}>
                   {selectedComputerIds.length === countActiveComputers() ? "Deseleccionar Todo" : "Seleccionar Todo"}
                 </Button>
-                <Button variant="default" onClick={proceedToBatchProgram} disabled={selectedComputerIds.length === 0}>
+                <Button className="w-full lg:w-auto" variant="default" onClick={proceedToBatchProgram} disabled={selectedComputerIds.length === 0}>
                   <Check className="h-4 w-4 mr-2" /> Siguiente
                 </Button>
-                <Button variant="outline" onClick={cancelBatchOperation}>
+                <Button className="w-full lg:w-auto" variant="outline" onClick={cancelBatchOperation}>
                   <X className="h-4 w-4 mr-2" /> Cancelar
                 </Button>
               </div>
@@ -142,13 +142,15 @@ export function ComputerGrid() {
 
           {/* Filtro de programa - Nuevo componente */}
           {batchMode === "none" && computers.length > 0 && (
-            <div className="flex items-center space-x-4 mb-4 p-3 bg-muted/30 rounded-md">
-              <Search className="h-4 w-4 text-muted-foreground" />
-              <Label htmlFor="program-filter" className="text-sm font-medium">
-                Filtrar por programa:
-              </Label>
+            <div className="flex flex-col w-full lg:flex-row items-center space-y-4 lg:space-y-0 lg:space-x-4 mb-4 p-3 bg-muted/30 rounded-md">
+              <div className="flex space-x-4">
+                <Search className="h-4 w-4 text-muted-foreground" />
+                <Label htmlFor="program-filter" className="text-sm font-medium">
+                  Filtrar por programa:
+                </Label>
+              </div>
               <Select value={JSON.stringify(filterProgram) || ""} onValueChange={(value) => setFilterProgram(JSON.parse(value))}>
-                <SelectTrigger id="program-filter" className="w-[250px]">
+                <SelectTrigger id="program-filter" className="w-full lg:w-[250px]">
                   <SelectValue placeholder="Seleccionar programa" />
                 </SelectTrigger>
                 <SelectContent>
