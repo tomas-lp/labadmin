@@ -50,7 +50,9 @@ type ComputerState = {
   addComputer: (
     computerName: string,
     computerStatus: string,
-    computerRoomId: number
+    computerRoomId: number,
+    rowNumber: number,
+    columnNumber: number
   ) => Promise<{ data: Computer; success: boolean } | undefined>;
   updateComputerStatus: (
     computerId: number,
@@ -205,20 +207,28 @@ export const useComputerStore = create<ComputerState>((set, get) => ({
     set({ filterProgram: program });
   },
 
-  addComputer: async (computerName, computerStatus, computerRoomId) => {
+  addComputer: async (
+    computerName,
+    computerStatus,
+    computerRoomId,
+    rowNumber,
+    columnNumber
+  ) => {
     try {
       set({ loading: true });
       const response = await createComputer(
         computerName,
         computerStatus,
-        computerRoomId
+        computerRoomId,
+        rowNumber,
+        columnNumber
       );
 
       if (!response.success) {
         throw new Error('Error al añadir la computadora');
       }
 
-      const newComputer = {...response.data, programs: []};
+      const newComputer = { ...response.data, programs: [] };
 
       set((state) => ({
         computers: [...state.computers, newComputer],

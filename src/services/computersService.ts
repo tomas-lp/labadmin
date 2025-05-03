@@ -68,7 +68,7 @@ export async function getComputersByRoom(roomId: number) {
   return computersWithPrograms
 }
 
-export async function createComputer(name: string, status: string, room_id: number) {
+export async function createComputer(name: string, status: string, room_id: number, row_number: number, column_number: number) {
   if (!name || !status || !room_id) {
     throw new Error("El nombre, estado y sala de la computadora son requeridos")
   }
@@ -76,7 +76,7 @@ export async function createComputer(name: string, status: string, room_id: numb
   // Insert the new computer
   const { data, error } = await supabase
     .from("computers")
-    .insert({ name, status, room_id })
+    .insert({ name, status, room_id, row_number, column_number })
     .select("*, rooms(id, name, description)")
     .single()
 

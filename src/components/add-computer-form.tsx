@@ -18,25 +18,35 @@ export function AddComputerForm({ onAddComputer }: AddComputerFormProps) {
     name: "",
     status: "Activo",
     room_id: "",
+    row_number: "",
+    column_number: "",
   })
   const [loading, setLoading] = useState(false)
   const { addComputer, rooms } = useComputers()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (computer.name && computer.status && computer.room_id) {
+    if (computer.name && computer.status && computer.room_id && computer.row_number && computer.column_number) {
       try {
         setLoading(true)
 
-        const response = await addComputer(computer.name, computer.status, Number.parseInt(computer.room_id))
+        const response = await addComputer(
+          computer.name,
+          computer.status,
+          Number.parseInt(computer.room_id),
+          Number.parseInt(computer.row_number),
+          Number.parseInt(computer.column_number)
+        )
 
         if (response?.success) {
           onAddComputer(response.data)
-        
+
           setComputer({
             name: "",
             status: "Activo",
             room_id: computer.room_id, // Mantener la misma sala seleccionada
+            row_number: "",
+            column_number: "",
           })
         }
       } catch (error) {
@@ -98,6 +108,34 @@ export function AddComputerForm({ onAddComputer }: AddComputerFormProps) {
               <SelectItem value="Desconectado">Desconectado</SelectItem>
             </SelectContent>
           </Select>
+        </div>
+        <div className="grid grid-cols-4 items-center gap-4">
+          <Label htmlFor="computer-row" className="text-right">
+            Fila
+          </Label>
+          <Input
+            id="computer-row"
+            type="number"
+            value={computer.row_number}
+            onChange={(e) => setComputer({ ...computer, row_number: e.target.value })}
+            className="col-span-3"
+            placeholder="ej. 1"
+            required
+          />
+        </div>
+        <div className="grid grid-cols-4 items-center gap-4">
+          <Label htmlFor="computer-column" className="text-right">
+            Columna
+          </Label>
+          <Input
+            id="computer-column"
+            type="number"
+            value={computer.column_number}
+            onChange={(e) => setComputer({ ...computer, column_number: e.target.value })}
+            className="col-span-3"
+            placeholder="ej. 2"
+            required
+          />
         </div>
       </div>
       <div className="flex justify-end gap-2">

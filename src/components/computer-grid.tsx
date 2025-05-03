@@ -180,39 +180,75 @@ export function ComputerGrid() {
               <p className="mt-2 text-muted-foreground">Cargando computadoras...</p>
             </div>
           ) : (
-            <div className="grid grid-cols-10 gap-2 md:gap-4">
-              {computers.map((computer) => {
-                const isSelected = selectedComputerIds.includes(computer.id)
-                const hasProgram = hasFilteredProgram(computer)
-                return (
-                  <button
-                    key={computer.id}
-                    className={`aspect-square flex items-center justify-center border-2 rounded-md p-2 md:p-4 transition-all hover:shadow-md 
-                      ${getStatusColor(computer.status)}
-                      ${isSelected ? "ring-2 ring-offset-2 ring-primary" : ""}
-                      ${batchMode !== "none" && computer.status !== "Activo" ? "opacity-50 cursor-not-allowed" : ""}
-                      ${filterProgram && hasProgram ? "ring-2 ring-blue-500 bg-blue-50" : ""}
-                      ${filterProgram && !hasProgram ? "opacity-40" : ""}
-                    `}
-                    onClick={() =>
-                      computer.status === "Activo" || batchMode === "none" ? handleComputerClick(computer) : null
-                    }
-                    disabled={batchMode !== "none" && computer.status !== "Activo"}
-                  >
-                    <span className="font-bold text-sm md:text-lg">{computer.id}</span>
-                    {isSelected && (
-                      <div className="absolute top-1 right-1 bg-primary text-primary-foreground rounded-full w-4 h-4 flex items-center justify-center">
-                        <Check className="h-3 w-3" />
-                      </div>
-                    )}
-                    {filterProgram && hasProgram && (
-                      <div className="absolute bottom-1 right-1 bg-blue-500 text-white rounded-full w-4 h-4 flex items-center justify-center">
-                        <Check className="h-3 w-3" />
-                      </div>
-                    )}
-                  </button>
-                )
-              })}
+            <div className="w-full flex justify-center">
+              <div
+                className="grid gap-2"
+                style={{
+                  maxWidth: "800px", // Set a maximum width for the grid
+                  maxHeight: "800px", // Set a maximum height for the grid
+                  gridTemplateRows: `repeat(${rooms.find((room) => room.id === selectedRoomId)?.total_rows || 1}, 1fr)`,
+                  gridTemplateColumns: `repeat(${rooms.find((room) => room.id === selectedRoomId)?.total_columns || 1}, 1fr)`
+                }}
+              >
+                {Array.from({
+                  length: (rooms.find((room) => room.id === selectedRoomId)?.total_rows || 1) *
+                    (rooms.find((room) => room.id === selectedRoomId)?.total_columns || 1)
+                }).map((_, index) => {
+                  const row = Math.floor(index / (rooms.find((room) => room.id === selectedRoomId)?.total_columns || 1)) + 1
+                  const column = (index % (rooms.find((room) => room.id === selectedRoomId)?.total_columns || 1)) + 1
+                  const computer = computers.find(
+                    (comp) => comp.row_number === row && comp.column_number === column
+                  )
+
+                  if (computer) {
+                    const isSelected = selectedComputerIds.includes(computer.id)
+                    const hasProgram = hasFilteredProgram(computer)
+                    return (
+                      <button
+                        key={computer.id}
+                        className={`aspect-square flex items-center justify-center border-2 rounded-md p-2 md:p-6 transition-all hover:shadow-md 
+                          ${getStatusColor(computer.status)}
+                          ${isSelected ? "ring-2 ring-offset-2 ring-primary" : ""}
+                          ${batchMode !== "none" && computer.status !== "Activo" ? "opacity-50 cursor-not-allowed" : ""}
+                          ${filterProgram && hasProgram ? "ring-2 ring-blue-500 bg-blue-50" : ""}
+                          ${filterProgram && !hasProgram ? "opacity-40" : ""}
+                        `}
+                        style={{
+                          gridRow: computer.row_number,
+                          gridColumn: computer.column_number
+                        }}
+                        onClick={() =>
+                          computer.status === "Activo" || batchMode === "none" ? handleComputerClick(computer) : null
+                        }
+                        disabled={batchMode !== "none" && computer.status !== "Activo"}
+                      >
+                        {/* <span className="font-bold text-sm md:text-lg">{computer.id}</span> */}
+                        {isSelected && (
+                          <div className="absolute bg-primary text-primary-foreground rounded-full w-4 h-4 flex items-center justify-center">
+                            <Check className="h-3 w-3" />
+                          </div>
+                        )}
+                        {filterProgram && hasProgram && (
+                          <div className="absolute bg-blue-500 text-white rounded-full w-4 h-4 flex items-center justify-center">
+                            <Check className="h-3 w-3" />
+                          </div>
+                        )}
+                      </button>
+                    )
+                  } else {
+                    return (
+                      <div
+                        key={`empty-${row}-${column}`}
+                        className="aspect-square flex items-center justify-center border-2 border-gray-300 bg-gray-100 rounded-md"
+                        style={{
+                          gridRow: row,
+                          gridColumn: column
+                        }}
+                      ></div>
+                    )
+                  }
+                })}
+              </div>
             </div>
           )}
         </>
