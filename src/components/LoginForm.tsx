@@ -1,13 +1,13 @@
 import type React from "react"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useNavigate } from "react-router" 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2 } from "lucide-react"
-import { useAuth } from "@/contexts/authContext"
+import { useAuth } from "@/hooks/use-auth"
 import { toast } from "sonner"
 
 export function LoginForm() {
@@ -15,21 +15,25 @@ export function LoginForm() {
   const [password, setPassword] = useState("")
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
-  const { login } = useAuth()
+  const { session, login } = useAuth()
+
+  useEffect(() => {
+    if (session) {
+      navigate("/")
+    }
+  }, [session, navigate])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
 
     try {
-      const success = await login(username, password)
-      if (success) {
-        navigate("/")
-      } else {
-        toast.error('Usuario o contraseña incorrectos')
-      }
-    } catch (err) {
-      toast.error('Error al iniciar sesión. Inténtelo de nuevo más tarde.')
+      await login(username, password)
+      
+      navigate("/")
+      
+    } catch (error) {
+      toast.error(`Error al iniciar sesión: ${error}`)
     } finally {
       setLoading(false)
     }
@@ -51,7 +55,7 @@ export function LoginForm() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
-              autoComplete="username"
+              autoComplete="off"
             />
           </div>
           <div className="space-y-2">

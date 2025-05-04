@@ -3,22 +3,22 @@ import { useNavigate } from 'react-router';
 import { ComputerManagement } from '@/components/computer-management';
 import { Button } from '@/components/ui/button';
 import { LogOut } from 'lucide-react';
-import { useAuth } from '@/contexts/authContext';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function Home() {
-  const { isAuthenticated, logout } = useAuth();
+  const { session, logout } = useAuth();
   const navigate = useNavigate();
 
 
   useEffect(() => {
     // Redirigir al login si no está autenticado
-    if (!isAuthenticated) {
+    if (!session) {
       navigate('/login');
     }
-  }, [isAuthenticated]);
+  }, [session, navigate]);
 
   // No mostrar nada mientras se verifica la autenticación
-  if (!isAuthenticated) {
+  if (!session) {
     return null;
   }
 
