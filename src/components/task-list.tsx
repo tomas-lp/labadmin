@@ -1,7 +1,7 @@
 "use client"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Trash2, Clock, Edit, CheckCircle, Circle } from "lucide-react"
+import { Trash2, Clock, Edit, CheckCircle, Circle, User } from "lucide-react"
 import { format } from "date-fns"
 import { es } from "date-fns/locale"
 import type { Task } from "@/types/task"
@@ -97,9 +97,15 @@ function TaskCard({
                 </Badge>
               )}
             </div>
-            <CardDescription className="flex items-center text-sm">
-              <Clock className="h-4 w-4 mr-1" />
-              {format(new Date(task.created_at), "d 'de' MMMM 'de' yyyy, HH:mm", { locale: es })}
+            <CardDescription className="flex flex-col text-sm">
+              <div className="flex items-center">
+                <User className="h-4 w-4 mr-1" />
+                Creada por: {task.user_name}
+              </div>
+              <div className="flex items-center">
+                <Clock className="h-4 w-4 mr-1" />
+                {format(new Date(task.created_at), "d 'de' MMMM 'de' yyyy, HH:mm", { locale: es })}
+              </div>
             </CardDescription>
           </div>
           <div className="flex items-center space-x-1">
