@@ -91,6 +91,16 @@ CREATE TABLE tasks (
     completed BOOLEAN DEFAULT false
 );
 
+create table users (
+    id uuid primary key references auth.users(id) on delete cascade,
+    email text,
+    name text,
+    role text,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT users_role_check CHECK (role IN ('admin', 'user'))
+);
+
 -- Create indexes
 CREATE INDEX idx_computer_programs_computer_id ON computer_programs USING btree (computer_id);
 CREATE INDEX idx_computer_programs_program_id ON computer_programs USING btree (program_id);
@@ -98,6 +108,11 @@ CREATE INDEX idx_computer_programs_program_id ON computer_programs USING btree (
 -- Create triggers
 CREATE TRIGGER update_tasks_updated_at
 BEFORE UPDATE ON tasks
+FOR EACH ROW
+EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_users_updated_at
+BEFORE UPDATE ON users
 FOR EACH ROW
 EXECUTE FUNCTION update_updated_at_column();
 
