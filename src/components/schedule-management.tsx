@@ -24,6 +24,7 @@ export function ScheduleManagement() {
     classes,
     loading,
     selectedDate,
+    goToDay,
     goToNextDay,
     goToPreviousDay,
     goToNextWeek,
@@ -36,7 +37,7 @@ export function ScheduleManagement() {
   const [classToDelete, setClassToDelete] = useState<number | null>(null)
   const isMobile = useIsMobile();
 
-  const handleAddClass = async (newClass: any) => {
+  const handleAddClass = async (newClass: { subject_name: string, room_id: number, start_time: string, end_time: string, teacher_name: string, student_count: number }) => {
     const success = await addClass(newClass.subject_name, newClass.room_id, selectedDate, newClass.start_time, newClass.end_time, newClass.teacher_name, newClass.student_count)
     if (success) {
       setAddClassDialogOpen(false)
@@ -98,13 +99,14 @@ export function ScheduleManagement() {
           {getDaysForNavigation().map((day, index) => {
             const isSelected = format(day, "yyyy-MM-dd") === format(selectedDate, "yyyy-MM-dd")
             return (
-              <div
+              <button
                 key={index}
-                className={`px-4 py-2 rounded-md text-center min-w-[80px] cursor-pointer transition-colors
+                className={`px-4 py-2 rounded-md text-center min-w-[90px] cursor-pointer transition-colors
                   ${isSelected ? "bg-primary text-primary-foreground font-bold" : "bg-muted hover:bg-muted/80"}`}
+                onClick={() => goToDay(day)}
               >
                 {formatDateForDisplay(day)}
-              </div>
+              </button>
             )
           })}
         </div>

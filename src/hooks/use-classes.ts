@@ -49,6 +49,10 @@ export function useClasses() {
     setSelectedDate(subWeeks(selectedDate, 1))
   }
 
+  const goToDay = (date: Date) => {
+    setSelectedDate(date);
+  }
+
   // Añadir una nueva clase
   const addClass = async (subject_name: string, room_id: number, class_date: Date, start_time: string, end_time: string, teacher_name: string, student_count: number) => {
     try {
@@ -85,6 +89,7 @@ export function useClasses() {
     classes,
     loading,
     selectedDate,
+    goToDay,
     goToNextDay,
     goToPreviousDay,
     goToNextWeek,
