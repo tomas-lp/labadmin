@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react"
 import type { Task } from "@/types/task"
 import { toast } from "sonner"
+import { useAuth } from "./use-auth"
 import { getTasks, createTask, editTask as updateTask, deleteTask as deleteTaskById } from "@/services/tasksService"
 
 export function useTasks() {
   const [tasks, setTasks] = useState<Task[]>([])
   const [loading, setLoading] = useState(true)
+  const { user } = useAuth()
 
   // Cargar tareas desde la API al iniciar
   useEffect(() => {
@@ -28,8 +30,18 @@ export function useTasks() {
 
   // Añadir una nueva tarea
   const addTask = async (title: string, description: string) => {
+    if (!user) {
+      toast.error("Error. Sesión no iniciada.")
+      return false
+    }
+    
+    if (!title || !description) {
+      toast.error("El título y la descripción son requeridos")
+      return false
+    }
+    
     try {
-      const response = await createTask(title, description)
+      const response = await createTask(title, description, user.id)
 
       // Añadir al principio para mantener el orden de más reciente a más antigua
       // (solo si no está completada)
