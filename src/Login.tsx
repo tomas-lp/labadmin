@@ -9,7 +9,7 @@ export default function Login() {
               <h1 className='text-3xl font-bold w-fit'>labadmin</h1>
             </div>
             <p className='text-gray-500 mt-2 text-center'>
-              Sistema de administración de equipos y programas
+              Sistema de administración de laboratorios
             </p>
           </div>
           <LoginForm />

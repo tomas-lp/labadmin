@@ -43,7 +43,7 @@ export function LoginForm() {
     <Card className="w-full max-w-md">
       <CardHeader>
         <CardTitle>Iniciar Sesión</CardTitle>
-        <CardDescription>Ingrese sus credenciales para acceder al sistema de gestión de laboratorio</CardDescription>
+        <CardDescription>Ingrese sus credenciales para acceder al sistema de gestión.</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
